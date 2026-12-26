@@ -6,22 +6,26 @@
   <title>Like Mick Gibbs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f5f7;
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
-      --surface-hover: #f0f2f5;
-      --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.16);
-      --text: #111827;
-      --muted: #4b5563;
-      --subtle: #6b7280;
-      --accent: #0f4c81;
-      --live: #16a34a;
-      --danger: #dc2626;
-      --radius: 14px;
+      --bg: #F4F2ED;
+      --surface: #FFFFFF;
+      --surface-soft: #E5E7EB;
+      --surface-warm: #EFECE6;
+      --navy: #243B4D;
+      --navy-dark: #1B2D3B;
+      --sand: #C4A87C;
+      --sand-soft: #F3ECE0;
+      --text: #1F2D3A;
+      --muted: #5F6E7A;
+      --subtle: #8C99A4;
+      --live: #1E9E5A;
+      --live-soft: #E3F5EB;
+      --danger: #D64545;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
     }
 
     * {
@@ -31,11 +35,11 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 100px;
+      padding-bottom: 110px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -49,16 +53,15 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(244, 242, 237, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -68,27 +71,18 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--live);
-      box-shadow: 0 0 10px rgba(48, 209, 88, 0.6);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
     }
 
     .nav-tabs {
       display: flex;
       gap: 4px;
-      background: rgba(15, 23, 42, 0.05);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: var(--radius-pill);
     }
 
     .nav-tab {
@@ -97,27 +91,26 @@
       color: var(--muted);
       font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
-      padding: 7px 14px;
-      border-radius: 7px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .nav-tab:hover {
-      color: var(--text);
+      color: var(--navy);
     }
 
     .nav-tab.active {
-      background: var(--surface-solid);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      background: var(--navy);
+      color: #FFFFFF;
     }
 
     /* Ana Alan */
     main {
-      max-width: 1120px;
-      margin: 24px auto;
+      max-width: 1100px;
+      margin: 12px auto 32px;
       padding: 0 20px;
     }
 
@@ -134,8 +127,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      padding: 4px 0 18px;
       scrollbar-width: none;
     }
 
@@ -146,89 +138,104 @@
     .league-pill {
       white-space: nowrap;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: none;
       color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .league-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
+      background: var(--sand-soft);
+      color: var(--navy);
     }
 
     .league-pill.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+      background: var(--sand);
+      color: var(--navy-dark);
     }
 
-    /* Maç Listesi Kartları (Maçkolik Düzeni) */
+    /* Maç Listesi Kartları */
     .league-group {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      margin-bottom: 16px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
     }
 
     .league-header {
-      padding: 12px 16px;
+      padding: 14px 20px;
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+      background: var(--surface-warm);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .league-badge {
+      background: var(--surface);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
     }
 
     .match-row {
       display: grid;
-      grid-template-columns: 72px 1fr auto;
+      grid-template-columns: 76px 1fr auto;
       align-items: center;
       gap: 16px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
       transition: background 0.15s ease;
     }
 
-    .match-row:last-child {
-      border-bottom: none;
+    .match-row + .match-row {
+      border-top: 2px solid var(--bg);
     }
 
     .match-row:hover {
-      background: var(--surface-hover);
+      background: #FAFAF8;
     }
 
     .match-time {
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      align-items: flex-start;
+      gap: 4px;
     }
 
     .match-time.live {
       color: var(--live);
-      font-weight: 600;
+    }
+
+    .live-pill {
+      background: var(--live-soft);
+      color: var(--live);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
     }
 
     .match-teams {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 14px;
-      font-weight: 500;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
     }
 
     .team-line {
@@ -239,22 +246,22 @@
     }
 
     .team-score {
-      color: var(--text);
-      font-weight: 600;
+      color: var(--navy-dark);
+      font-weight: 700;
     }
 
     .odds-group {
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
 
     .odd-btn {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 8px 12px;
-      min-width: 58px;
+      background: var(--surface-soft);
+      border: none;
+      color: var(--navy);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      min-width: 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -265,63 +272,58 @@
 
     .odd-btn span:first-child {
       font-size: 10px;
-      color: var(--subtle);
-      font-weight: 600;
+      color: var(--muted);
+      font-weight: 700;
     }
 
     .odd-btn span:last-child {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .odd-btn:hover {
-      border-color: var(--border-strong);
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--sand-soft);
     }
 
     .odd-btn.selected {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      background: var(--navy);
+      color: #FFFFFF;
     }
 
     .odd-btn.selected span:first-child {
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--sand);
     }
 
     /* Boş Sekme Kartları */
     .placeholder-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px 24px;
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
       text-align: center;
       color: var(--muted);
       font-size: 14px;
+      font-weight: 500;
     }
 
-    /* SAĞ ALT TASKBAR / DOCK (KUPON & BOT) */
+    /* SAĞ ALT TASKBAR / DOCK */
     .dock-wrapper {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      right: 22px;
+      bottom: 22px;
       z-index: 500;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 12px;
     }
 
     .dock-panel {
       width: 360px;
-      max-width: calc(100vw - 40px);
+      max-width: calc(100vw - 44px);
       max-height: 70vh;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.16);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(36, 59, 77, 0.18);
       display: none;
       flex-direction: column;
       overflow: hidden;
@@ -333,7 +335,7 @@
 
     .dock-header {
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      background: var(--surface-warm);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -350,24 +352,31 @@
       color: var(--muted);
       font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .dock-tab.active {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
+      background: var(--navy);
+      color: #FFFFFF;
     }
 
     .dock-close {
-      background: transparent;
+      background: var(--surface-soft);
       border: none;
-      color: var(--muted);
-      font-size: 16px;
+      color: var(--navy);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      padding: 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .dock-body {
@@ -379,27 +388,33 @@
     }
 
     .slip-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
     }
 
     .slip-item-info {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .slip-item-pick {
       font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
+      color: var(--sand);
+      background: var(--navy);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      display: inline-block;
+      width: fit-content;
+      font-weight: 700;
     }
 
     .slip-remove {
@@ -408,6 +423,8 @@
       color: var(--subtle);
       cursor: pointer;
       font-size: 14px;
+      font-weight: 700;
+      padding: 4px;
     }
 
     .slip-remove:hover {
@@ -415,77 +432,87 @@
     }
 
     .dock-footer {
-      padding: 14px 16px;
-      border-top: 1px solid var(--border);
+      padding: 16px;
+      background: var(--surface-warm);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.02);
+      gap: 12px;
     }
 
     .total-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 13px;
+      font-weight: 600;
       color: var(--muted);
     }
 
     .total-row strong {
-      color: var(--text);
-      font-size: 15px;
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 800;
     }
 
     .btn-primary {
       width: 100%;
-      background: var(--text);
-      color: var(--bg);
+      background: var(--navy);
+      color: #FFFFFF;
       border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: background 0.15s ease;
     }
 
     .btn-primary:hover {
-      opacity: 0.9;
+      background: var(--navy-dark);
     }
 
     .dock-trigger {
-     background: #0f172a;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(15, 23, 42, 0.2);
-      color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 999px;
+      background: var(--navy);
+      border: none;
+      color: #FFFFFF;
+      padding: 6px 16px 6px 6px;
+      border-radius: var(--radius-pill);
       display: flex;
       align-items: center;
       gap: 10px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 12px 30px rgba(36, 59, 77, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .dock-trigger:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.28);
+      background: var(--navy-dark);
+    }
+
+    .dock-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sand-soft);
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
 
     .dock-count {
-      background: var(--accent);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
-      border-radius: 999px;
+      background: var(--sand);
+      color: var(--navy-dark);
+      font-size: 12px;
+      font-weight: 800;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: var(--radius-pill);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -497,7 +524,7 @@
         align-items: flex-start;
       }
       .match-row {
-        grid-template-columns: 56px 1fr;
+        grid-template-columns: 64px 1fr;
       }
       .odds-group {
         grid-column: 1 / -1;
@@ -559,7 +586,7 @@
       <div class="dock-header">
         <div class="dock-tabs">
           <button class="dock-tab active" data-dock="slip">Kupon</button>
-          <button class="dock-tab" data-dock="bot">Mick Gibbs Bot</button>
+          <button class="dock-tab" data-dock="bot">Mick Bot</button>
         </div>
         <button class="dock-close" id="dock-close" title="Kapat">✕</button>
       </div>
@@ -569,8 +596,8 @@
       </div>
 
       <div class="dock-body" id="dock-bot-view" style="display: none;">
-        <div style="font-size: 13px; color: var(--muted); line-height: 1.5;">
-          Bot motoru bir sonraki adımda <strong style="color: var(--text);">Cloudflare Worker</strong> üzerinden gerçek maç verisi, gol beklentisi ve oran analizine bağlanacak.
+        <div style="font-size: 13px; color: var(--muted); line-height: 1.55;">
+          Bot motoru bir sonraki adımda <strong style="color: var(--navy);">Cloudflare Worker</strong> üzerinden gerçek maç verisi, gol beklentisi ve oran analizine bağlanacak.
         </div>
       </div>
 
@@ -584,14 +611,13 @@
     </div>
 
     <button class="dock-trigger" id="dock-trigger">
-      <span class="brand-dot"></span>
-      <span>Like Mick Gibbs Bot</span>
+      <img src="mick.png" class="dock-avatar" alt="Mick" />
+      <span>Mick Gibbs Bot</span>
       <span class="dock-count mono" id="dock-count">0</span>
     </button>
   </div>
 
   <script>
-    // Örnek iskelet verisi (sonraki adımda canlı API'den gelecek)
     const SAMPLE_MATCHES = [
       {
         id: 'm1',
@@ -641,7 +667,6 @@
     const dockPanelEl = document.getElementById('dock-panel');
     const dockFooterEl = document.getElementById('dock-footer');
 
-    // Üst sekmeler
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
@@ -651,7 +676,6 @@
       });
     });
 
-    // Lig filtreleri
     document.querySelectorAll('.league-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('.league-pill').forEach(p => p.classList.remove('active'));
@@ -661,7 +685,6 @@
       });
     });
 
-    // Dock aç/kapa
     document.getElementById('dock-trigger').addEventListener('click', () => {
       dockPanelEl.classList.toggle('open');
     });
@@ -669,7 +692,6 @@
       dockPanelEl.classList.remove('open');
     });
 
-    // Dock içi sekmeler (Kupon / Bot)
     document.querySelectorAll('.dock-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.dock-tab').forEach(t => t.classList.remove('active'));
@@ -734,7 +756,7 @@
         <div class="league-group">
           <div class="league-header">
             <span>${leagueName}</span>
-            <span class="mono">${matches.length} MAÇ</span>
+            <span class="league-badge mono">${matches.length} MAÇ</span>
           </div>
           ${matches.map(m => {
             const selected = slip.find(s => s.matchId === m.id)?.pick;
@@ -742,7 +764,7 @@
               <div class="match-row">
                 <div class="match-time mono ${m.status === 'LIVE' ? 'live' : ''}">
                   <span>${m.time}</span>
-                  ${m.status === 'LIVE' ? '<span>CANLI</span>' : ''}
+                  ${m.status === 'LIVE' ? '<span class="live-pill">CANLI</span>' : ''}
                 </div>
                 <div class="match-teams">
                   <div class="team-line">
@@ -773,7 +795,7 @@
       dockCountEl.textContent = slip.length;
 
       if (slip.length === 0) {
-        slipItemsEl.innerHTML = `<div style="font-size: 13px; color: var(--subtle); text-align: center; padding: 18px 0;">Henüz kupona maç eklemedin.</div>`;
+        slipItemsEl.innerHTML = `<div style="font-size: 13px; color: var(--subtle); text-align: center; padding: 20px 0;">Henüz kupona maç eklemedin.</div>`;
         totalOddsEl.textContent = '1.00';
         return;
       }
