@@ -472,41 +472,35 @@
       background: var(--navy-dark);
     }
 
-    .dock-trigger {
-      background: var(--navy);
+   .dock-trigger {
+      position: relative;
+      background: transparent;
       border: none;
-      color: #FFFFFF;
-      padding: 6px 16px 6px 6px;
-      border-radius: var(--radius-pill);
+      padding: 0;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(36, 59, 77, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease;
+      justify-content: center;
+      transition: transform 0.2s ease;
     }
 
     .dock-trigger:hover {
-      transform: translateY(-2px);
-      background: var(--navy-dark);
+      transform: translateY(-4px) scale(1.03);
     }
 
     .dock-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--sand-soft);
-      object-fit: cover;
-      object-position: top center;
+      width: 92px;
+      height: auto;
       display: block;
+      filter: drop-shadow(0 10px 18px rgba(36, 59, 77, 0.22));
     }
 
     .dock-count {
-      background: var(--sand);
-      color: var(--navy-dark);
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--navy);
+      color: #FFFFFF;
       font-size: 12px;
       font-weight: 800;
       min-width: 24px;
@@ -516,8 +510,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 10px rgba(36, 59, 77, 0.25);
     }
-
+    
     @media (max-width: 680px) {
       .nav-inner {
         flex-direction: column;
@@ -610,9 +605,8 @@
       </div>
     </div>
 
-    <button class="dock-trigger" id="dock-trigger">
-      <img src="mick.png" class="dock-avatar" alt="Mick" />
-      <span>Mick Gibbs Bot</span>
+  <button class="dock-trigger" id="dock-trigger" title="Mick Gibbs Bot">
+      <img src="character.png" class="dock-avatar" alt="Mick" />
       <span class="dock-count mono" id="dock-count">0</span>
     </button>
   </div>
