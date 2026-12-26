@@ -488,11 +488,71 @@
       transform: translateY(-4px) scale(1.03);
     }
 
-    .dock-avatar {
-      width: 92px;
+   .dock-avatar {
+      width: 138px;
       height: auto;
       display: block;
-      filter: drop-shadow(0 10px 18px rgba(36, 59, 77, 0.22));
+      filter: drop-shadow(0 12px 22px rgba(36, 59, 77, 0.22));
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .coupon-trigger {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .coupon-trigger:hover {
+      background: var(--navy-dark);
+    }
+
+    .coupon-count {
+      background: var(--sand);
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coupon-panel {
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      width: 340px;
+      max-width: calc(100vw - 40px);
+      max-height: 70vh;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(36, 59, 77, 0.18);
+      z-index: 400;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .coupon-panel.open {
+      display: flex;
     }
 
     .dock-count {
@@ -537,12 +597,17 @@
       <div class="brand">
         <span>Like Mick Gibbs</span>
       </div>
-      <nav class="nav-tabs" id="nav-tabs">
-        <button class="nav-tab active" data-view="live">Canlı &amp; Bülten</button>
-        <button class="nav-tab" data-view="standings">Puan Durumu</button>
-        <button class="nav-tab" data-view="results">Sonuçlar</button>
-      </nav>
-    </div>
+      <div class="header-actions">
+        <nav class="nav-tabs" id="nav-tabs">
+          <button class="nav-tab active" data-view="live">Canlı &amp; Bülten</button>
+          <button class="nav-tab" data-view="standings">Puan Durumu</button>
+          <button class="nav-tab" data-view="results">Sonuçlar</button>
+        </nav>
+        <button class="coupon-trigger" id="coupon-trigger">
+          <span>Kuponum</span>
+          <span class="coupon-count mono" id="coupon-count">0</span>
+        </button>
+      </div>
   </header>
 
   <main>
@@ -575,39 +640,38 @@
     </section>
   </main>
 
-  <!-- SAĞ ALT TASKBAR / DOCK -->
+ <!-- SAĞ ÜST KUPON PANELİ -->
+  <div class="coupon-panel" id="coupon-panel">
+    <div class="dock-header">
+      <strong style="font-size: 13px; color: var(--navy);">Kuponum</strong>
+      <button class="dock-close" id="coupon-close" title="Kapat">✕</button>
+    </div>
+    <div class="dock-body" id="slip-items"></div>
+    <div class="dock-footer">
+      <div class="total-row">
+        <span>Toplam Oran</span>
+        <strong class="mono" id="total-odds">1.00</strong>
+      </div>
+      <button class="btn-primary" id="copy-slip-btn">Kuponu Kopyala</button>
+    </div>
+  </div>
+
+  <!-- SAĞ ALT BOT (SADECE KARAKTER) -->
   <div class="dock-wrapper">
     <div class="dock-panel" id="dock-panel">
       <div class="dock-header">
-        <div class="dock-tabs">
-          <button class="dock-tab active" data-dock="slip">Kupon</button>
-          <button class="dock-tab" data-dock="bot">Mick Bot</button>
-        </div>
+        <strong style="font-size: 13px; color: var(--navy);">Mick Gibbs Bot</strong>
         <button class="dock-close" id="dock-close" title="Kapat">✕</button>
       </div>
-
-      <div class="dock-body" id="dock-slip-view">
-        <div id="slip-items"></div>
-      </div>
-
-      <div class="dock-body" id="dock-bot-view" style="display: none;">
+      <div class="dock-body">
         <div style="font-size: 13px; color: var(--muted); line-height: 1.55;">
           Bot motoru bir sonraki adımda <strong style="color: var(--navy);">Cloudflare Worker</strong> üzerinden gerçek maç verisi, gol beklentisi ve oran analizine bağlanacak.
         </div>
       </div>
-
-      <div class="dock-footer" id="dock-footer">
-        <div class="total-row">
-          <span>Toplam Oran</span>
-          <strong class="mono" id="total-odds">1.00</strong>
-        </div>
-        <button class="btn-primary" id="copy-slip-btn">Kuponu Kopyala</button>
-      </div>
     </div>
 
-  <button class="dock-trigger" id="dock-trigger" title="Mick Gibbs Bot">
+    <button class="dock-trigger" id="dock-trigger" title="Mick Gibbs Bot">
       <img src="character.png" class="dock-avatar" alt="Mick" />
-      <span class="dock-count mono" id="dock-count">0</span>
     </button>
   </div>
 
@@ -657,7 +721,8 @@
     const matchListEl = document.getElementById('match-list');
     const slipItemsEl = document.getElementById('slip-items');
     const totalOddsEl = document.getElementById('total-odds');
-    const dockCountEl = document.getElementById('dock-count');
+    const couponCountEl = document.getElementById('coupon-count');
+    const couponPanelEl = document.getElementById('coupon-panel');
     const dockPanelEl = document.getElementById('dock-panel');
     const dockFooterEl = document.getElementById('dock-footer');
 
@@ -684,6 +749,13 @@
     });
     document.getElementById('dock-close').addEventListener('click', () => {
       dockPanelEl.classList.remove('open');
+    });
+
+  document.getElementById('coupon-trigger').addEventListener('click', () => {
+      couponPanelEl.classList.toggle('open');
+    });
+    document.getElementById('coupon-close').addEventListener('click', () => {
+      couponPanelEl.classList.remove('open');
     });
 
     document.querySelectorAll('.dock-tab').forEach(tab => {
@@ -786,7 +858,7 @@
     }
 
     function renderSlip() {
-      dockCountEl.textContent = slip.length;
+      couponCountEl.textContent = slip.length;
 
       if (slip.length === 0) {
         slipItemsEl.innerHTML = `<div style="font-size: 13px; color: var(--subtle); text-align: center; padding: 20px 0;">Henüz kupona maç eklemedin.</div>`;
