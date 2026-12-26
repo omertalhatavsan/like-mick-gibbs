@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Like Mick Gibbs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: rgba(24, 24, 27, 0.72);
+      --surface-solid: #18181b;
+      --surface-hover: rgba(39, 39, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --accent: #0a84ff;
+      --live: #30d158;
+      --danger: #ff453a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 100px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Üst Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--live);
+      box-shadow: 0 0 10px rgba(48, 209, 88, 0.6);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--surface-solid);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Ana Alan */
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Lig Filtre Şeridi */
+    .league-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .league-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .league-pill {
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .league-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .league-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Maç Listesi Kartları (Maçkolik Düzeni) */
+    .league-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+      backdrop-filter: blur(16px);
+    }
+
+    .league-header {
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .match-row:last-child {
+      border-bottom: none;
+    }
+
+    .match-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .match-time {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .match-time.live {
+      color: var(--live);
+      font-weight: 600;
+    }
+
+    .match-teams {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .team-line {
+      display: flex;
+      justify-content: space-between;
+      max-width: 280px;
+      gap: 12px;
+    }
+
+    .team-score {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .odds-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .odd-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      min-width: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .odd-btn span:first-child {
+      font-size: 10px;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    .odd-btn span:last-child {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .odd-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .odd-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .odd-btn.selected span:first-child {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Boş Sekme Kartları */
+    .placeholder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* SAĞ ALT TASKBAR / DOCK (KUPON & BOT) */
+    .dock-wrapper {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .dock-panel {
+      width: 360px;
+      max-width: calc(100vw - 40px);
+      max-height: 70vh;
+      background: rgba(20, 20, 23, 0.92);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .dock-panel.open {
+      display: flex;
+    }
+
+    .dock-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dock-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dock-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .dock-tab.active {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .dock-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .dock-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slip-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .slip-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .slip-item-pick {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .slip-remove {
+      background: transparent;
+      border: none;
+      color: var(--subtle);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .slip-remove:hover {
+      color: var(--danger);
+    }
+
+    .dock-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .total-row strong {
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .dock-trigger {
+      background: rgba(24, 24, 27, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dock-trigger:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .dock-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 680px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .match-row {
+        grid-template-columns: 56px 1fr;
+      }
+      .odds-group {
+        grid-column: 1 / -1;
+      }
+      .odd-btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Like Mick Gibbs</span>
+      </div>
+      <nav class="nav-tabs" id="nav-tabs">
+        <button class="nav-tab active" data-view="live">Canlı &amp; Bülten</button>
+        <button class="nav-tab" data-view="standings">Puan Durumu</button>
+        <button class="nav-tab" data-view="results">Sonuçlar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- CANLI & BÜLTEN -->
+    <section class="view active" id="view-live">
+      <div class="league-bar" id="league-bar">
+        <button class="league-pill active" data-league="ALL">Tümü</button>
+        <button class="league-pill" data-league="TR1">Süper Lig</button>
+        <button class="league-pill" data-league="PL">Premier League</button>
+        <button class="league-pill" data-league="PD">La Liga</button>
+        <button class="league-pill" data-league="SA">Serie A</button>
+        <button class="league-pill" data-league="BL1">Bundesliga</button>
+        <button class="league-pill" data-league="CL">Şampiyonlar Ligi</button>
+      </div>
+      <div id="match-list"></div>
+    </section>
+
+    <!-- PUAN DURUMU -->
+    <section class="view" id="view-standings">
+      <div class="placeholder-card">
+        Puan durumu tablosu bir sonraki adımda canlı veri kaynağına bağlanacak.
+      </div>
+    </section>
+
+    <!-- SONUÇLAR -->
+    <section class="view" id="view-results">
+      <div class="placeholder-card">
+        Son oynanan maç skorları bir sonraki adımda canlı veri kaynağına bağlanacak.
+      </div>
+    </section>
+  </main>
+
+  <!-- SAĞ ALT TASKBAR / DOCK -->
+  <div class="dock-wrapper">
+    <div class="dock-panel" id="dock-panel">
+      <div class="dock-header">
+        <div class="dock-tabs">
+          <button class="dock-tab active" data-dock="slip">Kupon</button>
+          <button class="dock-tab" data-dock="bot">Mick Gibbs Bot</button>
+        </div>
+        <button class="dock-close" id="dock-close" title="Kapat">✕</button>
+      </div>
+
+      <div class="dock-body" id="dock-slip-view">
+        <div id="slip-items"></div>
+      </div>
+
+      <div class="dock-body" id="dock-bot-view" style="display: none;">
+        <div style="font-size: 13px; color: var(--muted); line-height: 1.5;">
+          Bot motoru bir sonraki adımda <strong style="color: var(--text);">Cloudflare Worker</strong> üzerinden gerçek maç verisi, gol beklentisi ve oran analizine bağlanacak.
+        </div>
+      </div>
+
+      <div class="dock-footer" id="dock-footer">
+        <div class="total-row">
+          <span>Toplam Oran</span>
+          <strong class="mono" id="total-odds">1.00</strong>
+        </div>
+        <button class="btn-primary" id="copy-slip-btn">Kuponu Kopyala</button>
+      </div>
+    </div>
+
+    <button class="dock-trigger" id="dock-trigger">
+      <span class="brand-dot"></span>
+      <span>Like Mick Gibbs Bot</span>
+      <span class="dock-count mono" id="dock-count">0</span>
+    </button>
+  </div>
+
+  <script>
+    // Örnek iskelet verisi (sonraki adımda canlı API'den gelecek)
+    const SAMPLE_MATCHES = [
+      {
+        id: 'm1',
+        league: 'TR1',
+        leagueName: 'Süper Lig',
+        status: 'LIVE',
+        time: "64'",
+        home: 'Galatasaray',
+        away: 'Fenerbahçe',
+        homeScore: 2,
+        awayScore: 1,
+        odds: { '1': 1.85, 'X': 3.40, '2': 4.10 }
+      },
+      {
+        id: 'm2',
+        league: 'PL',
+        leagueName: 'Premier League',
+        status: 'PRE',
+        time: '20:30',
+        home: 'Arsenal',
+        away: 'Liverpool',
+        homeScore: '-',
+        awayScore: '-',
+        odds: { '1': 2.15, 'X': 3.30, '2': 3.10 }
+      },
+      {
+        id: 'm3',
+        league: 'PD',
+        leagueName: 'La Liga',
+        status: 'PRE',
+        time: '22:00',
+        home: 'Real Madrid',
+        away: 'Barcelona',
+        homeScore: '-',
+        awayScore: '-',
+        odds: { '1': 1.95, 'X': 3.55, '2': 3.60 }
+      }
+    ];
+
+    let activeLeague = 'ALL';
+    let slip = JSON.parse(localStorage.getItem('lmg_slip') || '[]');
+
+    const matchListEl = document.getElementById('match-list');
+    const slipItemsEl = document.getElementById('slip-items');
+    const totalOddsEl = document.getElementById('total-odds');
+    const dockCountEl = document.getElementById('dock-count');
+    const dockPanelEl = document.getElementById('dock-panel');
+    const dockFooterEl = document.getElementById('dock-footer');
+
+    // Üst sekmeler
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('view-' + btn.dataset.view).classList.add('active');
+      });
+    });
+
+    // Lig filtreleri
+    document.querySelectorAll('.league-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.league-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeLeague = pill.dataset.league;
+        renderMatches();
+      });
+    });
+
+    // Dock aç/kapa
+    document.getElementById('dock-trigger').addEventListener('click', () => {
+      dockPanelEl.classList.toggle('open');
+    });
+    document.getElementById('dock-close').addEventListener('click', () => {
+      dockPanelEl.classList.remove('open');
+    });
+
+    // Dock içi sekmeler (Kupon / Bot)
+    document.querySelectorAll('.dock-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.dock-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const isSlip = tab.dataset.dock === 'slip';
+        document.getElementById('dock-slip-view').style.display = isSlip ? 'flex' : 'none';
+        document.getElementById('dock-bot-view').style.display = isSlip ? 'none' : 'flex';
+        dockFooterEl.style.display = isSlip ? 'flex' : 'none';
+      });
+    });
+
+    function togglePick(matchId, pick) {
+      const match = SAMPLE_MATCHES.find(m => m.id === matchId);
+      if (!match) return;
+
+      const existingIndex = slip.findIndex(item => item.matchId === matchId);
+      if (existingIndex !== -1 && slip[existingIndex].pick === pick) {
+        slip.splice(existingIndex, 1);
+      } else {
+        const entry = {
+          matchId: match.id,
+          matchLabel: `${match.home} - ${match.away}`,
+          pick,
+          odd: match.odds[pick]
+        };
+        if (existingIndex !== -1) {
+          slip[existingIndex] = entry;
+        } else {
+          slip.push(entry);
+        }
+      }
+
+      localStorage.setItem('lmg_slip', JSON.stringify(slip));
+      renderMatches();
+      renderSlip();
+    }
+
+    function removePick(matchId) {
+      slip = slip.filter(item => item.matchId !== matchId);
+      localStorage.setItem('lmg_slip', JSON.stringify(slip));
+      renderMatches();
+      renderSlip();
+    }
+
+    function renderMatches() {
+      const filtered = activeLeague === 'ALL'
+        ? SAMPLE_MATCHES
+        : SAMPLE_MATCHES.filter(m => m.league === activeLeague);
+
+      if (filtered.length === 0) {
+        matchListEl.innerHTML = `<div class="placeholder-card">Bu lig için şu an örnek maç yok.</div>`;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(m => {
+        if (!groups[m.leagueName]) groups[m.leagueName] = [];
+        groups[m.leagueName].push(m);
+      });
+
+      matchListEl.innerHTML = Object.entries(groups).map(([leagueName, matches]) => `
+        <div class="league-group">
+          <div class="league-header">
+            <span>${leagueName}</span>
+            <span class="mono">${matches.length} MAÇ</span>
+          </div>
+          ${matches.map(m => {
+            const selected = slip.find(s => s.matchId === m.id)?.pick;
+            return `
+              <div class="match-row">
+                <div class="match-time mono ${m.status === 'LIVE' ? 'live' : ''}">
+                  <span>${m.time}</span>
+                  ${m.status === 'LIVE' ? '<span>CANLI</span>' : ''}
+                </div>
+                <div class="match-teams">
+                  <div class="team-line">
+                    <span>${m.home}</span>
+                    <span class="team-score mono">${m.homeScore}</span>
+                  </div>
+                  <div class="team-line">
+                    <span>${m.away}</span>
+                    <span class="team-score mono">${m.awayScore}</span>
+                  </div>
+                </div>
+                <div class="odds-group">
+                  ${['1', 'X', '2'].map(pick => `
+                    <button class="odd-btn ${selected === pick ? 'selected' : ''}" onclick="togglePick('${m.id}', '${pick}')">
+                      <span>MS ${pick}</span>
+                      <span class="mono">${m.odds[pick].toFixed(2)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderSlip() {
+      dockCountEl.textContent = slip.length;
+
+      if (slip.length === 0) {
+        slipItemsEl.innerHTML = `<div style="font-size: 13px; color: var(--subtle); text-align: center; padding: 18px 0;">Henüz kupona maç eklemedin.</div>`;
+        totalOddsEl.textContent = '1.00';
+        return;
+      }
+
+      const total = slip.reduce((acc, item) => acc * item.odd, 1);
+      totalOddsEl.textContent = total.toFixed(2);
+
+      slipItemsEl.innerHTML = slip.map(item => `
+        <div class="slip-item">
+          <div class="slip-item-info">
+            <span>${item.matchLabel}</span>
+            <span class="slip-item-pick mono">MS ${item.pick} · ${item.odd.toFixed(2)}</span>
+          </div>
+          <button class="slip-remove" onclick="removePick('${item.matchId}')" title="Çıkar">✕</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('copy-slip-btn').addEventListener('click', () => {
+      if (slip.length === 0) return;
+      const lines = slip.map(item => `${item.matchLabel} — MS ${item.pick} (${item.odd.toFixed(2)})`);
+      const total = slip.reduce((acc, item) => acc * item.odd, 1).toFixed(2);
+      const text = `${lines.join('\n')}\nToplam Oran: ${total}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-slip-btn');
+        btn.textContent = 'Kopyalandı ✓';
+        setTimeout(() => btn.textContent = 'Kuponu Kopyala', 1500);
+      });
+    });
+
+    renderMatches();
+    renderSlip();
+  </script>
+</body>
+</html>
